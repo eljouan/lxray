@@ -3,6 +3,18 @@
 Every version of LXRAY. The packages of each version are on the
 [Releases](https://github.com/eljouan/lxray/releases) page.
 
+## 1.2.1 (2026-11-25)
+
+Fix for audits limited to some modules.
+
+### Fixed
+
+- A module that was not collected (`--only`, `--exclude`, or the `quick` profile, which skips packages, databases and containers) is no longer analysed as if it were empty. It is listed under "Not evaluated" with the reason. 1.2.0 reported a false critical "No DNS resolver configured" when `30-network` was not collected, and lowered the score with other false findings.
+
+### Tested
+
+- Same score as 1.2.0 on a complete audit; false findings gone with `--only` and `--exclude` (Oracle Linux 8.10). Smoke tests pass.
+
 ## 1.2.0 (2026-11-23)
 
 HTML report redesigned as a true enterprise infrastructure audit report.
