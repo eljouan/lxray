@@ -102,21 +102,23 @@ What was actually installed and run, version by version.
 | Debian 12 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Tested |
 | Debian 13 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
 | Ubuntu 22.04 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Ubuntu 24.04 | .deb package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
-| Oracle Linux 7 | archive | Tested | Not tested | Not tested | Not tested | Not tested |
+| Ubuntu 24.04 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| Oracle Linux 7 | archive | Tested (archive) | Not tested | Not tested | Not tested | Not tested |
 | Oracle Linux 8 | .rpm package | Tested (package) | Tested | Not tested | Not tested | Not tested |
 | Oracle Linux 9 | .rpm package | Tested (package) | Tested | Not tested | Not tested | Not tested |
 | Oracle Linux 10 | .rpm package | Tested (package) | Not tested | Not tested | Not tested | Not tested |
-| AlmaLinux 8 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Tested |
-| AlmaLinux 10 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
-| Rocky Linux 9 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| AlmaLinux 8 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Tested |
+| AlmaLinux 10 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| Rocky Linux 9 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
 | Fedora 43 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
-| openSUSE Leap 15.6 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
-| openSUSE Leap 16.0 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
-| openSUSE Tumbleweed | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| Fedora 45 | .rpm package | Tested (package) | Not tested | Not tested | Not tested | Not tested |
+| openSUSE Leap 15.6 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| openSUSE Leap 16.0 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| openSUSE Tumbleweed | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
 | SLES 15 SP6 | .rpm package | Not tested | Not tested | Not tested | Dependencies checked | Not tested |
 | Alpine 3.22 | archive | Not tested | Not tested | Tested (archive) | Tested (archive) | Not tested |
-| Arch Linux | archive | Not tested | Not tested | Tested (archive) | Tested (archive) | Not tested |
+| Alpine 3.24 | archive | Tested (archive) | Not tested | Not tested | Not tested | Not tested |
+| Arch Linux | archive | Tested (archive) | Not tested | Tested (archive) | Tested (archive) | Not tested |
 
 - **Tested (package)**: installed from the signed package with the distribution's own package manager, then a full audit as root and without root.
 - **Tested (archive)**: same test, installed from the signed archive.
