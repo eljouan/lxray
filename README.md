@@ -94,61 +94,85 @@ Full notes for each version: https://jouan.us/upstream/en/lxray/versions/
 
 ## Compatibility
 
-What was actually installed and run for each version, as root and without root.
-1.3.0 was tested on Oracle Linux 7.9 (archive), 8.10, 9.9 and 10.3 (package). 1.2.1 only corrects the analysis of partial audits; it was tested on Oracle Linux 8.10.
+What was actually installed and run, version by version.
 
-| Distribution | Install | 1.2.0 | 1.1.0 | 1.0.0 |
-|---|---|---|---|---|
-| Debian 11 | .deb package | Tested (package) | Tested (package) | Not tested |
-| Debian 12 | .deb package | Tested (package) | Tested (package) | Tested |
-| Debian 13 | .deb package | Tested (package) | Tested (package) | Not tested |
-| Ubuntu 22.04 | .deb package | Tested (package) | Tested (package) | Not tested |
-| Ubuntu 24.04 | .deb package | Tested (package) | Tested (package) | Not tested |
-| AlmaLinux 8 | .rpm package | Tested (package) | Tested (package) | Tested |
-| AlmaLinux 10 | .rpm package | Tested (package) | Tested (package) | Not tested |
-| Rocky Linux 9 | .rpm package | Tested (package) | Tested (package) | Not tested |
-| Fedora 43 | .rpm package | Tested (package) | Tested (package) | Not tested |
-| openSUSE Leap 15.6 | .rpm package | Tested (package) | Tested (package) | Not tested |
-| openSUSE Leap 16.0 | .rpm package | Tested (package) | Tested (package) | Not tested |
-| openSUSE Tumbleweed | .rpm package | Tested (package) | Tested (package) | Not tested |
-| SLES 15 SP6 | .rpm package | Not tested | Dependencies checked | Not tested |
-| Alpine 3.22 | archive | Tested (archive) | Tested (archive) | Not tested |
-| Arch Linux | archive | Tested (archive) | Tested (archive) | Not tested |
+| Distribution | Install | 1.3.0 | 1.2.1 | 1.2.0 | 1.1.0 | 1.0.0 |
+|---|---|---|---|---|---|---|
+| Debian 11 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| Debian 12 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Tested |
+| Debian 13 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| Ubuntu 22.04 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
+| Ubuntu 24.04 | .deb package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| Oracle Linux 7 | archive | Tested | Not tested | Not tested | Not tested | Not tested |
+| Oracle Linux 8 | .rpm package | Tested (package) | Tested | Not tested | Not tested | Not tested |
+| Oracle Linux 9 | .rpm package | Tested (package) | Tested | Not tested | Not tested | Not tested |
+| Oracle Linux 10 | .rpm package | Tested (package) | Not tested | Not tested | Not tested | Not tested |
+| AlmaLinux 8 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Tested |
+| AlmaLinux 10 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| Rocky Linux 9 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| Fedora 43 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| openSUSE Leap 15.6 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| openSUSE Leap 16.0 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| openSUSE Tumbleweed | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
+| SLES 15 SP6 | .rpm package | Not tested | Not tested | Not tested | Dependencies checked | Not tested |
+| Alpine 3.22 | archive | Not tested | Not tested | Tested (archive) | Tested (archive) | Not tested |
+| Arch Linux | archive | Not tested | Not tested | Tested (archive) | Tested (archive) | Not tested |
 
-- **Tested (package)**: installed from the signed package, snapshot and report as root and without root.
-- **Tested (archive)**: same test, installed from the archive.
+- **Tested (package)**: installed from the signed package with the distribution's own package manager, then a full audit as root and without root.
+- **Tested (archive)**: same test, installed from the signed archive.
+- **Tested**: installed and run as root.
 - **Dependencies checked**: the distribution's package manager resolves every dependency; the tool has not been run there yet.
 - **Not tested**: no test for that version, which does not mean it is incompatible.
+
+Oracle Linux 7 installs from the archive: its package manager cannot read the RPM.
 
 ## Usage
 
 ```
-sudo lxray run                 # collect a snapshot and build the HTML report
-sudo lxray collect -p full     # detailed snapshot
-lxray analyze <snapshot>       # analyse an existing snapshot
+sudo lxray run                 # audit this server and build the HTML report
+sudo lxray run -p quick        # faster audit, lighter collection
+sudo lxray run -p full         # most detailed audit
+lxray analyze <snapshot>       # build the report again from an existing snapshot
 lxray deps                     # show which diagnostic tools are missing
-lxray plugins                  # list the collection modules
+lxray deps --install           # install them
+lxray version
 ```
 
-Run as root for a complete snapshot. The report is written to
-`/var/tmp/lxray-HOST-DATE/report/lxray-report.html`.
+The report is written to `/var/tmp/lxray-HOST-DATE/report/lxray-report.html`. It gives a score out of 100,
+then every finding with its evidence and the fix to apply. `--format html,md,json,txt` chooses the formats.
 
-Without root, LXRAY still runs and says exactly what it could not read. Before
-collecting, it tries each protected source (shadow, sudoers, kernel log, journal,
-firewall rules, SMART, LVM, Docker...) and records the result in `access.tsv`. The
-report lists every source it could not read or could only read in part, why, and
-how to read it (`sudo`, or the group that grants access). The checks that depend on
-them are shown as "not evaluated": they never count as passed. Where the kernel
-exposes the same facts without root, LXRAY reads them there: RAID state and disk
-error counters from `/sys`, firewall state from its services and configuration
-files, SSH settings from `sshd_config` and its included files. A run without root
-exits with code 3 (partial snapshot).
+Run as root for a complete audit. Without root, LXRAY still runs: the report lists what it could not read
+and how to give access. Those checks are shown as "not evaluated" and never count as passed.
+
+### In scripts and monitoring
+
+```
+lxray analyze <snapshot> --fail-on critical     # exit code 2 when a critical finding exists
+lxray analyze <snapshot> --fail-on warning      # exit code 2 on a warning or worse
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Audit complete |
+| 2 | `--fail-on`: a finding at the requested level, or worse, exists |
+| 3 | Partial audit (run without root) |
+
+### From a Node.js application
+
+The official package runs audits and reads the reports from your application, keeps a history,
+sends alerts and exports a fleet inventory:
+
+```
+npm install @ejouan/lxray
+```
+
+Documentation: https://www.npmjs.com/package/@ejouan/lxray
 
 ## Privacy
 
-Collection is read-only. Secrets, MAC addresses, UUIDs and e-mail addresses are redacted
-at collection time unless `--no-redact` is given; add `--redact-ips` to mask IP addresses
-too. Nothing is ever sent anywhere.
+LXRAY only reads: it changes nothing on the server. Secrets, MAC addresses, UUIDs and e-mail addresses
+are masked in the snapshot unless `--no-redact` is given; add `--redact-ips` to mask IP addresses too.
+Nothing is ever sent anywhere: the snapshot and the report stay on your machine.
 
 ## Support and contact
 
