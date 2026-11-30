@@ -85,46 +85,36 @@ sudo zypper install ./lxray-1.3.0-1.noarch.rpm   # openSUSE, SLES
 | Version | Date | What changed |
 |---|---|---|
 | [1.3.0](https://github.com/eljouan/lxray/releases/tag/v1.3.0) | 2026-11-30 | Fixes for `--fail-on`, degraded RAID detection and a false expired-certificate finding; Oracle Linux 7 to 10 tested. |
-| [1.2.1](https://github.com/eljouan/lxray/releases/tag/v1.2.1) | 2026-11-25 | Fix for partial audits: modules that were not collected are no longer analysed and are listed as not evaluated. |
-| [1.2.0](https://github.com/eljouan/lxray/releases/tag/v1.2.0) | 2026-11-23 | HTML report redesigned as an enterprise infrastructure audit report. |
-| [1.1.0](https://github.com/eljouan/lxray/releases/tag/v1.1.0) | 2026-11-23 | Complete snapshot without root, package for openSUSE and SLES, 14 distributions tested. |
-| [1.0.0](https://github.com/eljouan/lxray/releases/tag/v1.0.0) | 2026-11-22 | First public version: snapshot, scored report, signed packages. |
 
-Full notes for each version: https://jouan.us/upstream/en/lxray/versions/
+Full notes: https://jouan.us/upstream/en/lxray/versions/
 
 ## Compatibility
 
-What was actually installed and run, version by version.
+What was actually installed and run with the current version.
 
-| Distribution | Install | 1.3.0 | 1.2.1 | 1.2.0 | 1.1.0 | 1.0.0 |
-|---|---|---|---|---|---|---|
-| Debian 11 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Debian 12 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Tested |
-| Debian 13 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Ubuntu 22.04 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Ubuntu 24.04 | .deb package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Oracle Linux 7 | archive | Tested (archive) | Not tested | Not tested | Not tested | Not tested |
-| Oracle Linux 8 | .rpm package | Tested (package) | Tested | Not tested | Not tested | Not tested |
-| Oracle Linux 9 | .rpm package | Tested (package) | Tested | Not tested | Not tested | Not tested |
-| Oracle Linux 10 | .rpm package | Tested (package) | Not tested | Not tested | Not tested | Not tested |
-| AlmaLinux 8 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Tested |
-| AlmaLinux 10 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Rocky Linux 9 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| Fedora 43 | .rpm package | Not tested | Not tested | Tested (package) | Tested (package) | Not tested |
-| Fedora 45 | .rpm package | Tested (package) | Not tested | Not tested | Not tested | Not tested |
-| openSUSE Leap 15.6 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| openSUSE Leap 16.0 | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| openSUSE Tumbleweed | .rpm package | Tested (package) | Not tested | Tested (package) | Tested (package) | Not tested |
-| SLES 15 SP6 | .rpm package | Not tested | Not tested | Not tested | Dependencies checked | Not tested |
-| Alpine 3.22 | archive | Not tested | Not tested | Tested (archive) | Tested (archive) | Not tested |
-| Alpine 3.24 | archive | Tested (archive) | Not tested | Not tested | Not tested | Not tested |
-| Arch Linux | archive | Tested (archive) | Not tested | Tested (archive) | Tested (archive) | Not tested |
+| Distribution | Install | 1.3.0 |
+|---|---|---|
+| Debian 11 | .deb package | Tested (package) |
+| Debian 12 | .deb package | Tested (package) |
+| Debian 13 | .deb package | Tested (package) |
+| Ubuntu 22.04 | .deb package | Tested (package) |
+| Ubuntu 24.04 | .deb package | Tested (package) |
+| Oracle Linux 7 | archive | Tested (archive) |
+| Oracle Linux 8 | .rpm package | Tested (package) |
+| Oracle Linux 9 | .rpm package | Tested (package) |
+| Oracle Linux 10 | .rpm package | Tested (package) |
+| AlmaLinux 8 | .rpm package | Tested (package) |
+| AlmaLinux 10 | .rpm package | Tested (package) |
+| Rocky Linux 9 | .rpm package | Tested (package) |
+| Fedora 45 | .rpm package | Tested (package) |
+| openSUSE Leap 15.6 | .rpm package | Tested (package) |
+| openSUSE Leap 16.0 | .rpm package | Tested (package) |
+| openSUSE Tumbleweed | .rpm package | Tested (package) |
+| Alpine 3.24 | archive | Tested (archive) |
+| Arch Linux | archive | Tested (archive) |
 
 - **Tested (package)**: installed from the signed package with the distribution's own package manager, then a full audit as root and without root.
 - **Tested (archive)**: same test, installed from the signed archive.
-- **Tested**: installed and run as root.
-- **Dependencies checked**: the distribution's package manager resolves every dependency; the tool has not been run there yet.
-- **Not tested**: no test for that version, which does not mean it is incompatible.
 
 Oracle Linux 7 installs from the archive: its package manager cannot read the RPM.
 

@@ -7,7 +7,7 @@ always install it.
 
 | Version | Supported |
 |---|---|
-| 1.2.x | Yes |
+| 1.3.x | Yes |
 | 1.1.x and older | No, update to the latest version |
 
 ## Reporting a vulnerability
