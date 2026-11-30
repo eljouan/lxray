@@ -15,7 +15,7 @@ evidence for each problem and the fix to apply.
 - Read-only: it changes nothing on the machine it examines.
 - Free to use, for personal and commercial purposes. See [LICENSE](LICENSE).
 
-Project page: https://jouan.us/upstream/en/lxray/
+Project page: https://eljouan.com/upstream/en/lxray/
 
 ## Install
 
@@ -26,8 +26,8 @@ The packages are published in a signed repository. Once the key is installed, `a
 
 ```
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://jouan.us/upstream/packages/jouan.gpg | sudo tee /etc/apt/keyrings/jouan.gpg >/dev/null
-curl -fsSL https://jouan.us/upstream/packages/jouan.sources | sudo tee /etc/apt/sources.list.d/jouan.sources >/dev/null
+curl -fsSL https://eljouan.com/upstream/packages/jouan.gpg | sudo tee /etc/apt/keyrings/jouan.gpg >/dev/null
+curl -fsSL https://eljouan.com/upstream/packages/jouan.sources | sudo tee /etc/apt/sources.list.d/jouan.sources >/dev/null
 sudo apt update
 sudo apt install lxray
 ```
@@ -35,7 +35,7 @@ sudo apt install lxray
 ### RHEL, Oracle Linux, AlmaLinux, Rocky, Fedora
 
 ```
-sudo curl -fsSL -o /etc/yum.repos.d/jouan.repo https://jouan.us/upstream/packages/jouan.repo
+sudo curl -fsSL -o /etc/yum.repos.d/jouan.repo https://eljouan.com/upstream/packages/jouan.repo
 sudo dnf install lxray
 ```
 
@@ -45,8 +45,8 @@ sudo dnf install lxray
 ### openSUSE, SLES
 
 ```
-sudo rpm --import https://jouan.us/upstream/packages/jouan.asc
-sudo curl -fsSL -o /etc/zypp/repos.d/jouan.repo https://jouan.us/upstream/packages/jouan.repo
+sudo rpm --import https://eljouan.com/upstream/packages/jouan.asc
+sudo curl -fsSL -o /etc/zypp/repos.d/jouan.repo https://eljouan.com/upstream/packages/jouan.repo
 sudo zypper install lxray
 ```
 
@@ -86,7 +86,7 @@ sudo zypper install ./lxray-1.3.0-1.noarch.rpm   # openSUSE, SLES
 |---|---|---|
 | [1.3.0](https://github.com/eljouan/lxray/releases/tag/v1.3.0) | 2026-11-30 | Fixes for `--fail-on`, degraded RAID detection and a false expired-certificate finding; Oracle Linux 7 to 10 tested. |
 
-Full notes: https://jouan.us/upstream/en/lxray/versions/
+Full notes: https://eljouan.com/upstream/en/lxray/versions/
 
 ## Compatibility
 
@@ -171,7 +171,7 @@ Nothing is ever sent anywhere: the snapshot and the report stay on your machine.
 - Report a problem: [open an issue](https://github.com/eljouan/lxray/issues/new/choose).
 - Security problem: see [SECURITY.md](SECURITY.md), never in a public issue.
 - Every change, version by version: [CHANGELOG.md](CHANGELOG.md).
-- Contact: El Mehdi Jouan, **ej@jouan.us**
+- Contact: El Mehdi Jouan, **ej@eljouan.com**
 
 ## License
 
