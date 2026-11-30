@@ -18,7 +18,7 @@ Report it privately, either:
 
 - with the **Report a vulnerability** button in the
   [Security](https://github.com/eljouan/lxray/security) tab of this repository, or
-- by e-mail to **ej@jouan.us**.
+- by e-mail to **ej@eljouan.com**.
 
 Include the LXRAY version (`lxray version`), the distribution and its version,
 what you observed and the steps to reproduce it. You will receive an answer within

@@ -18,7 +18,7 @@ with code are not accepted.
 
 ## Contact
 
-El Mehdi Jouan, **ej@jouan.us**
+El Mehdi Jouan, **ej@eljouan.com**
 
 ## Repository rules (maintainers)
 
