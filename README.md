@@ -59,9 +59,9 @@ Without a native package, LXRAY installs from the signed archive. It needs `bash
 `python3` and `tar` (Alpine: `apk add bash python3 tar`; Arch: `pacman -S python`).
 
 ```
-curl -fsSLO https://github.com/eljouan/lxray/releases/download/v1.3.0/lxray-1.3.0-linux.tar.gz
-tar -xzf lxray-1.3.0-linux.tar.gz
-sudo ./lxray-1.3.0/packaging/install.sh
+curl -fsSLO https://github.com/eljouan/lxray/releases/download/v1.3.2/lxray-1.3.2-linux.tar.gz
+tar -xzf lxray-1.3.2-linux.tar.gz
+sudo ./lxray-1.3.2/packaging/install.sh
 sudo lxray deps --install
 ```
 
@@ -75,16 +75,21 @@ Check it against `SHA256SUMS`, and against its `.asc` signature with the public 
 `jouan.asc`.
 
 ```
-sudo apt install ./lxray_1.3.0_all.deb       # Debian, Ubuntu
-sudo dnf install ./lxray-1.3.0-1.noarch.rpm  # RHEL family, Fedora
-sudo zypper install ./lxray-1.3.0-1.noarch.rpm   # openSUSE, SLES
+sudo apt install ./lxray_1.3.2_all.deb       # Debian, Ubuntu
+sudo dnf install ./lxray-1.3.2-1.noarch.rpm  # RHEL family, Fedora
+sudo zypper install ./lxray-1.3.2-1.noarch.rpm   # openSUSE, SLES
 ```
 
 ## Versions
 
 | Version | Date | What changed |
 |---|---|---|
+| [1.3.2](https://github.com/eljouan/lxray/releases/tag/v1.3.2) | 2026-11-30 | Website moved to eljouan.com; repositories carry the current version only. |
 | [1.3.0](https://github.com/eljouan/lxray/releases/tag/v1.3.0) | 2026-11-30 | Fixes for `--fail-on`, degraded RAID detection and a false expired-certificate finding; Oracle Linux 7 to 10 tested. |
+| [1.2.1](https://github.com/eljouan/lxray/releases/tag/v1.2.1) | 2026-11-25 | Fix for partial audits: modules that were not collected are no longer analysed and are listed as not evaluated. |
+| [1.2.0](https://github.com/eljouan/lxray/releases/tag/v1.2.0) | 2026-11-23 | HTML report redesigned as a true enterprise infrastructure audit report. |
+| [1.1.0](https://github.com/eljouan/lxray/releases/tag/v1.1.0) | 2026-11-23 | Complete snapshot without root, package for openSUSE and SLES, 14 distributions tested. |
+| [1.0.0](https://github.com/eljouan/lxray/releases/tag/v1.0.0) | 2026-11-22 | First public version: snapshot, scored report, signed packages. |
 
 Full notes: https://eljouan.com/upstream/en/lxray/versions/
 

@@ -1,7 +1,21 @@
 # Changelog
 
-The current version of LXRAY. Its packages are on the
-[Releases](https://github.com/eljouan/lxray/releases) page.
+Every version of LXRAY. The packages of each version are on the
+[Releases](https://github.com/eljouan/lxray/releases) page; the apt, dnf and zypper repositories install the current one.
+
+## 1.3.2 (2026-11-30)
+
+The project website moved to https://eljouan.com.
+
+### Changed
+
+- Package URL, repository files (apt, dnf, zypper) and documentation point to eljouan.com.
+- The repositories carry the current version only. Previous versions stay downloadable from the GitHub releases.
+
+### Tested
+
+- 42 automatic tests of the rules.
+- Installed from the package and run as root and without root on the distributions listed in the README.
 
 ## 1.3.0 (2026-11-30)
 
