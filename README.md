@@ -5,10 +5,11 @@
 L for Linux, XRAY for the X-ray: like a radiograph, LXRAY looks inside a running
 server without touching it, and shows what is healthy, what is failing and why.
 
-LXRAY reads the real state of a Linux server (identity, hardware, CPU and memory,
-storage and RAID, network, firewall, kernel, services, packages, security, logs,
-databases, containers and applications) and writes a scored HTML report with the
-evidence for each problem and the fix to apply.
+LXRAY reads the real state of a Linux server (identity, hardware, virtualisation and
+cloud platform, CPU and memory, storage and RAID, network, firewall, kernel, services,
+monitoring and management agents, packages, security, logs, databases, Docker and
+Kubernetes, applications) and writes a scored audit report with the evidence for each
+problem and the fix to apply.
 
 - It reads your real system: every finding comes from what the machine holds.
 - No agent, no account, no cloud service, and no Internet connection needed.
@@ -59,9 +60,9 @@ Without a native package, LXRAY installs from the signed archive. It needs `bash
 `python3` and `tar` (Alpine: `apk add bash python3 tar`; Arch: `pacman -S python`).
 
 ```
-curl -fsSLO https://github.com/eljouan/lxray/releases/download/v1.3.2/lxray-1.3.2-linux.tar.gz
-tar -xzf lxray-1.3.2-linux.tar.gz
-sudo ./lxray-1.3.2/packaging/install.sh
+curl -fsSLO https://github.com/eljouan/lxray/releases/download/v1.4.0/lxray-1.4.0-linux.tar.gz
+tar -xzf lxray-1.4.0-linux.tar.gz
+sudo ./lxray-1.4.0/packaging/install.sh
 sudo lxray deps --install
 ```
 
@@ -75,29 +76,24 @@ Check it against `SHA256SUMS`, and against its `.asc` signature with the public 
 `jouan.asc`.
 
 ```
-sudo apt install ./lxray_1.3.2_all.deb       # Debian, Ubuntu
-sudo dnf install ./lxray-1.3.2-1.noarch.rpm  # RHEL family, Fedora
-sudo zypper install ./lxray-1.3.2-1.noarch.rpm   # openSUSE, SLES
+sudo apt install ./lxray_1.4.0_all.deb       # Debian, Ubuntu
+sudo dnf install ./lxray-1.4.0-1.noarch.rpm  # RHEL family, Fedora
+sudo zypper install ./lxray-1.4.0-1.noarch.rpm   # openSUSE, SLES
 ```
 
-## Versions
+## Version
 
 | Version | Date | What changed |
 |---|---|---|
-| [1.3.2](https://github.com/eljouan/lxray/releases/tag/v1.3.2) | 2026-11-30 | Website moved to eljouan.com; repositories carry the current version only. |
-| [1.3.0](https://github.com/eljouan/lxray/releases/tag/v1.3.0) | 2026-11-30 | Fixes for `--fail-on`, degraded RAID detection and a false expired-certificate finding; Oracle Linux 7 to 10 tested. |
-| [1.2.1](https://github.com/eljouan/lxray/releases/tag/v1.2.1) | 2026-11-25 | Fix for partial audits: modules that were not collected are no longer analysed and are listed as not evaluated. |
-| [1.2.0](https://github.com/eljouan/lxray/releases/tag/v1.2.0) | 2026-11-23 | HTML report redesigned as a true enterprise infrastructure audit report. |
-| [1.1.0](https://github.com/eljouan/lxray/releases/tag/v1.1.0) | 2026-11-23 | Complete snapshot without root, package for openSUSE and SLES, 14 distributions tested. |
-| [1.0.0](https://github.com/eljouan/lxray/releases/tag/v1.0.0) | 2026-11-22 | First public version: snapshot, scored report, signed packages. |
+| [1.4.0](https://github.com/eljouan/lxray/releases/tag/v1.4.0) | 2026-12-20 | Platform and cloud of the server, agents and OS Management Hub, Docker and Kubernetes details, new signed audit report. |
 
-Full notes: https://eljouan.com/upstream/en/lxray/versions/
+Full notes: [CHANGELOG.md](CHANGELOG.md) and https://eljouan.com/upstream/en/lxray/versions/
 
 ## Compatibility
 
 What was actually installed and run with the current version.
 
-| Distribution | Install | 1.3.0 |
+| Distribution | Install | 1.4.0 |
 |---|---|---|
 | Debian 11 | .deb package | Tested (package) |
 | Debian 12 | .deb package | Tested (package) |
@@ -141,6 +137,25 @@ then every finding with its evidence and the fix to apply. `--format html,md,jso
 Run as root for a complete audit. Without root, LXRAY still runs: the report lists what it could not read
 and how to give access. Those checks are shown as "not evaluated" and never count as passed.
 
+### Virtual machines, cloud instances, containers and agents
+
+LXRAY says where the system runs: bare metal, virtual machine (KVM, VMware, Hyper-V, Xen, VirtualBox...)
+or container, and on which cloud. The cloud is recognised from the machine itself.
+
+On Oracle Cloud Infrastructure, Microsoft Azure, Amazon Web Services and Google Cloud, the report adds the
+instance type, its size, the region, the zone and the fault domain, the image, spot or preemptible capacity
+and the maintenance events announced by the provider. These facts come from the metadata service of the
+instance, at its link-local address (169.254.169.254). LXRAY asks for named fields only: user data, SSH keys
+and credentials are never requested. `--no-cloud-api` skips these queries.
+
+On Docker hosts the report lists every container with its state, restarts, memory kills, health, limits and
+privileges. On Kubernetes nodes (kubeadm, k3s, RKE2, MicroK8s) it reads the node agent, the nodes, the
+failing and pending pods and the expiry of the cluster certificates.
+
+Monitoring, management, security and cloud agents are listed with their state, and an agent that should run
+but is stopped is reported. On Oracle Linux this covers Oracle Cloud Agent and its plugins, and the
+OS Management Hub agent.
+
 ### In scripts and monitoring
 
 ```
@@ -169,6 +184,7 @@ Documentation: https://www.npmjs.com/package/@ejouan/lxray
 
 LXRAY only reads: it changes nothing on the server. Secrets, MAC addresses, UUIDs and e-mail addresses
 are masked in the snapshot unless `--no-redact` is given; add `--redact-ips` to mask IP addresses too.
+Instance and account identifiers of a cloud are shortened in the same way.
 Nothing is ever sent anywhere: the snapshot and the report stay on your machine.
 
 ## Support and contact
@@ -176,7 +192,7 @@ Nothing is ever sent anywhere: the snapshot and the report stay on your machine.
 - Report a problem: [open an issue](https://github.com/eljouan/lxray/issues/new/choose).
 - Security problem: see [SECURITY.md](SECURITY.md), never in a public issue.
 - Every change, version by version: [CHANGELOG.md](CHANGELOG.md).
-- Contact: El Mehdi Jouan, **ej@eljouan.com**
+- Contact: El Mehdi Jouan, Senior System Administrator, **ej@eljouan.com**
 
 ## License
 

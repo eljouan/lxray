@@ -29,7 +29,7 @@ El Mehdi Jouan, **ej@eljouan.com**
 
 | Prefix | Use | Example |
 |---|---|---|
-| `release/` | files of a new version (README, SHA256SUMS) | `release/1.3.0` |
+| `release/` | files of a new version (README, SHA256SUMS) | `release/1.4.0` |
 | `docs/` | documentation only | `docs/community-files` |
 | `fix/` | correction of a published file | `fix/readme-links` |
 
