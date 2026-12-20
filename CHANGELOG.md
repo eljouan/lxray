@@ -1,42 +1,42 @@
 # Changelog
 
-Every version of LXRAY. The packages of each version are on the
-[Releases](https://github.com/eljouan/lxray/releases) page; the apt, dnf and zypper repositories install the current one.
+The current version of LXRAY. Its packages are on the
+[Releases](https://github.com/eljouan/lxray/releases) page; the apt, dnf and zypper repositories install it.
 
-## 1.3.2 (2026-11-30)
+## 1.4.0 (2026-12-20)
 
-The project website moved to https://eljouan.com.
-
-### Changed
-
-- Package URL, repository files (apt, dnf, zypper) and documentation point to eljouan.com.
-- The repositories carry the current version only. Previous versions stay downloadable from the GitHub releases.
-
-### Tested
-
-- 42 automatic tests of the rules.
-- Installed from the package and run as root and without root on the distributions listed in the README.
-
-## 1.3.0 (2026-11-30)
-
-Fixes found by a new automatic test suite of the rules, and Oracle Linux 7 to 10 tested.
-
-### Fixed
-
-- `--fail-on` was inverted: `--fail-on warning` ignored critical findings, and `--fail-on critical` failed on a simple information. It now fails at the requested level and above.
-- A degraded RAID array is detected from `/proc/mdstat` alone (a mirror shown as `[2/1] [_U]` could be reported healthy).
-- The system trust store (a list of certificate authorities) is no longer reported as an expired TLS certificate. Seen on Oracle Linux 8.
-- No "unknown option" text in the snapshot on systems with OpenSSH older than 9.2 (Oracle Linux 7 and 8).
+LXRAY now says where the server runs, watches its agents and its containers, and signs its report.
 
 ### Added
 
-- Oracle Linux 10 in the end-of-support table.
+- **Platform.** Bare metal, virtual machine (KVM, VMware, Hyper-V, Xen, VirtualBox, WSL) or container, and the
+  cloud the system runs on, recognised from the machine itself: firmware tables, hypervisor files, cloud-init.
+- **Cloud instances.** On Oracle Cloud Infrastructure, Microsoft Azure, Amazon Web Services and Google Cloud:
+  instance type, size, region, zone, fault domain, image, spot or preemptible capacity and the maintenance
+  events announced by the provider. These facts are read from the metadata service of the instance, at its
+  link-local address, one named field at a time: user data, SSH keys and credentials are never requested.
+  `--no-cloud-api` skips the queries.
+- **Agents.** Monitoring, management, security and cloud agents installed on the host, with their state. An
+  agent enabled at boot but stopped is reported. Oracle Cloud Agent plugins, and the OS Management Hub agent
+  (plugin of Oracle Cloud Agent on OCI, plugin of the Management Agent elsewhere).
+- **Docker.** Every container with its state, exit code, restarts, memory kills, health, limits and
+  privileges; restart loops, privileged containers, mounted Docker socket and log files over 1 GiB are reported.
+- **Kubernetes** (kubeadm, k3s, RKE2, MicroK8s). Node agent, nodes not ready or under pressure, failing and
+  pending pods, and the expiry of the cluster certificates.
+- **Report.** New presentation with the LXRAY identity, an opening block with the reference of the audit,
+  the author, the licence and the contact, and a footer on every printed page.
+
+### Fixed
+
+- An error message of `kubectl` is no longer read as a failing pod.
+- `lxray plugins` printed empty descriptions.
 
 ### Tested
 
-- 42 automatic tests of the rules (full disk, degraded RAID, memory, DNS, SSH, certificates, end of support, partial audits, score).
-- Oracle Linux 7.9, 8.10, 9.9 and 10.3, as root and without root.
-
-### Known limits
-
-- Oracle Linux 7: the RPM does not install (its dependencies use a syntax that version does not read). Use the archive.
+- 85 automatic tests of the rules, and 101 checks of the platform detection against stand-ins of the four
+  metadata services, with three HTTP clients.
+- A real Oracle Cloud Infrastructure instance (Oracle Linux 9) and a real Docker host.
+- 145 snapshots taken by the previous versions give the same analysis as before.
+- Installed and run as root and without root on the distributions listed in the README.
+- Azure, AWS and Google Cloud were tested against stand-ins of their metadata services, and Kubernetes
+  against recorded cluster states.
