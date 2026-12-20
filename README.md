@@ -60,9 +60,9 @@ Without a native package, LXRAY installs from the signed archive. It needs `bash
 `python3` and `tar` (Alpine: `apk add bash python3 tar`; Arch: `pacman -S python`).
 
 ```
-curl -fsSLO https://github.com/eljouan/lxray/releases/download/v1.4.0/lxray-1.4.0-linux.tar.gz
-tar -xzf lxray-1.4.0-linux.tar.gz
-sudo ./lxray-1.4.0/packaging/install.sh
+curl -fsSLO https://github.com/eljouan/lxray/releases/download/v1.4.1/lxray-1.4.1-linux.tar.gz
+tar -xzf lxray-1.4.1-linux.tar.gz
+sudo ./lxray-1.4.1/packaging/install.sh
 sudo lxray deps --install
 ```
 
@@ -76,16 +76,16 @@ Check it against `SHA256SUMS`, and against its `.asc` signature with the public 
 `jouan.asc`.
 
 ```
-sudo apt install ./lxray_1.4.0_all.deb       # Debian, Ubuntu
-sudo dnf install ./lxray-1.4.0-1.noarch.rpm  # RHEL family, Fedora
-sudo zypper install ./lxray-1.4.0-1.noarch.rpm   # openSUSE, SLES
+sudo apt install ./lxray_1.4.1_all.deb       # Debian, Ubuntu
+sudo dnf install ./lxray-1.4.1-1.noarch.rpm  # RHEL family, Fedora
+sudo zypper install ./lxray-1.4.1-1.noarch.rpm   # openSUSE, SLES
 ```
 
 ## Version
 
 | Version | Date | What changed |
 |---|---|---|
-| [1.4.0](https://github.com/eljouan/lxray/releases/tag/v1.4.0) | 2026-12-20 | Platform and cloud of the server, agents and OS Management Hub, Docker and Kubernetes details, new signed audit report. |
+| [1.4.1](https://github.com/eljouan/lxray/releases/tag/v1.4.1) | 2026-12-20 | Report on a black background; each recommendation gives the exact command for the audited system. With the 1.4 additions: platform and cloud of the server, agents and OS Management Hub, Docker and Kubernetes details, signed audit report. |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) and https://eljouan.com/upstream/en/lxray/versions/
 
@@ -93,7 +93,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) and https://eljouan.com/upstream/en/lxr
 
 What was actually installed and run with the current version.
 
-| Distribution | Install | 1.4.0 |
+| Distribution | Install | 1.4.1 |
 |---|---|---|
 | Debian 11 | .deb package | Tested (package) |
 | Debian 12 | .deb package | Tested (package) |

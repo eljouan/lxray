@@ -3,11 +3,27 @@
 The current version of LXRAY. Its packages are on the
 [Releases](https://github.com/eljouan/lxray/releases) page; the apt, dnf and zypper repositories install it.
 
-## 1.4.0 (2026-12-20)
+## 1.4.1 (2026-12-20)
 
-LXRAY now says where the server runs, watches its agents and its containers, and signs its report.
+The report is now on a black background, and each recommendation gives the exact command for the system
+that was audited. This version also carries everything 1.4 introduced: LXRAY says where the server runs,
+watches its agents and its containers, and signs its report.
 
-### Added
+### Changed in 1.4.1
+
+- **Report.** Black background on screen. Printed, the report keeps a white page under the black band.
+- **Recommendations for the audited system.** A recommendation now gives the command of the operating
+  system that was audited: its package manager, its firewall, its time service, its crash kernel and audit
+  packages. Before, it listed one command per family of distributions.
+- **Real names.** The unit, disk, mount point, container, pod or node found by the audit replaces the
+  placeholder in the command.
+
+### Fixed in 1.4.1
+
+- An empty floppy drive (`fd0`, common on virtual machines) is no longer reported as a storage fault.
+- The finding about guest tools now reads "QEMU guest agent is not running".
+
+### Introduced in 1.4
 
 - **Platform.** Bare metal, virtual machine (KVM, VMware, Hyper-V, Xen, VirtualBox, WSL) or container, and the
   cloud the system runs on, recognised from the machine itself: firmware tables, hypervisor files, cloud-init.
@@ -33,10 +49,10 @@ LXRAY now says where the server runs, watches its agents and its containers, and
 
 ### Tested
 
-- 85 automatic tests of the rules, and 101 checks of the platform detection against stand-ins of the four
+- 93 automatic tests of the rules, and 101 checks of the platform detection against stand-ins of the four
   metadata services, with three HTTP clients.
 - A real Oracle Cloud Infrastructure instance (Oracle Linux 9) and a real Docker host.
-- 145 snapshots taken by the previous versions give the same analysis as before.
+- 123 archived snapshots give the same findings and the same score as with 1.4.0.
 - Installed and run as root and without root on the distributions listed in the README.
 - Azure, AWS and Google Cloud were tested against stand-ins of their metadata services, and Kubernetes
   against recorded cluster states.
