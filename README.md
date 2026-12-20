@@ -1,6 +1,8 @@
 # LXRAY
 
-**The X-ray for Linux servers.** All Linux Flavours Servers Diagnostics.
+**LXRAY – Linux server auditing & diagnostics, by El Mehdi Jouan.**
+
+The X-ray for Linux servers. All Linux Flavours Servers Diagnostics.
 
 L for Linux, XRAY for the X-ray: like a radiograph, LXRAY looks inside a running
 server without touching it, and shows what is healthy, what is failing and why.
